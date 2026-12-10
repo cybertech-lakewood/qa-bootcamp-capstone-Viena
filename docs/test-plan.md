@@ -27,55 +27,64 @@ The following areas are excluded from the main testing activities because they a
 
 If testing reveals that any of these areas directly affect the features being tested, they may require further investigation.
 
+
 ## 3. Assumptions
 
-1. Existing cart and payment functionality: I am assuming these features work as expected. I will not test whether payment handles new and existing shoppers correctly, collects all required information or maintains payment records.
+1. Existing cart and payment functionality: I am assuming that the existing shopping cart and payment functionality work as expected. Full testing of these areas is outside the scope of this release.
 
-2. Live website represents Release 2.4: I am assuming the live Toolshop website represents the version we are expected to test. My final release recommendation will depend on this assumption. If the live website differs from Release 2.4, the findings may not accurately represent the release.
+2. Live website represents Release 2.4: I am assuming that the live Toolshop website represents the version being tested. My final release recommendation will depend on this. If the live website differs from Release 2.4, my findings may not accurately represent the release.
 
-3. Product catalogue changes: I am assuming the product catalogue may change during testing. I will use products currently available in the catalogue rather than depend on a fixed product count or hard-coded product IDs.
+3. Product catalogue changes: I am assuming that the product catalogue may change during testing. I will use currently available products rather than rely on a fixed product count or hard-coded product IDs.
 
-4. Unclear filtering behaviour: I need Product Owner clarification on whether shoppers can select multiple categories at the same time and what should happen when a selected price range has no matching products. Until clarified, I will record observed behaviour without treating an assumed outcome as a confirmed requirement.
+4. Multiple category selection: The Product Owner has not decided whether shoppers can select more than one category at a time. I will investigate the available behaviour but will not treat either outcome as a confirmed requirement.
 
-5. Price filter boundaries: Until the Product Owner confirms otherwise, I will assume that the minimum and maximum prices are inclusive. A product priced exactly at either boundary should appear in the filtered results. This assumption will be reviewed after Product Owner clarification.
+5. Equal-price sorting: The Product Owner has not specified how products with identical prices should be ordered. I will not expect a particular order among products with equal prices. I will check that their prices are correctly positioned relative to products with different prices.
 
-6. Search case sensitivity: I will investigate whether searches using uppercase and lowercase letters return the same results. The expected behaviour needs Product Owner confirmation before it is treated as a requirement.
+6. Maximum search length: The Product Owner has not specified a maximum search length. I will test normal search terms but will not assume a particular character limit.
+
+7. Mobile and accessibility testing: Mobile behaviour and accessibility requirements have not been decided for this release. I will not treat them as confirmed release requirements in this testing.
 
 ## 4. Risks
 
-| Priority | Feature | Risk | Likelihood | Impact | Consequence | Test idea |
-|---|---|---|---|---|---|---|
-| 1 - High | Sorting | Products appear in the opposite order to the shopper's selected sorting option. | High | High | Shoppers may struggle to find products in their preferred order. | Test all four sorting options and compare the displayed order. |
-| 2 - High | Price filter | Products outside the selected price range are still displayed. | High | High | Shoppers may see products that do not match their budgets. | Apply different price ranges and verify product prices. |
-| 3 - Medium | Search | Searching for general category names may return no products. The requirement currently describes searching by product name. | Medium | Medium | Shoppers may fail to find products when using broader search terms. | Search using product names and investigate category-related search terms. |
-| 4 - Medium | Category filter | Unclear category and brand options may confuse shoppers. Multiple-category behaviour also needs clarification. | Medium | Medium | Shoppers may have difficulty narrowing down products. | Test individual categories and investigate multiple-category selection. |
-| 5 - Medium | Website performance | Slow searching, filtering or sorting could make shoppers leave the website. This has not yet been measured. | Medium | High | Delayed results could negatively affect the shopping experience. | Observe response times during search, filtering and sorting. |
-| 6 - Low | Search | Unrelated products may appear instead of the correct search results. | Low | High | Incorrect results may cause shoppers to select unsuitable products. | Compare displayed search results with the API response. |
+| Priority | Feature | Risk | Likelihood | Impact |
+|---|---|---|---|---|
+| 1 - High | Sorting | Products may appear in the wrong order, or sorting may only apply to the currently visible page instead of all matching results. | High | High |
+| 2 - High | Price filter | Products outside the selected price range may appear, or products exactly at the minimum or maximum price may be incorrectly excluded. | High | High |
+| 3 - Medium | Search | Search may fail to return correct results when shoppers use partial product names, different letter cases or spaces at the beginning or end of a search term. | Medium | Medium |
+| 4 - Medium | Category filter | Products may not match the selected category. The behaviour when multiple categories are selected remains undecided. | Medium | Medium |
+| 5 - Medium | Performance | Searching, filtering or sorting may take longer than the expected two seconds under normal conditions. | Medium | High |
+| 6 - Low | Search | Unrelated products may appear in search results, or special characters may cause the page to behave incorrectly. | Low | High |
 
-The sorting and price-filter risks are prioritised because initial exploration showed unexpected behaviour. The remaining risks require further testing or clarification before they can be confirmed.
+Sorting and price filtering remain the highest priorities because the initial exploration identified unexpected behaviour in these areas. The other risks will be investigated using the clarified Product Owner requirements.
 
 ## 5. Scenarios
 
-The scenarios below cover positive, negative and boundary conditions where applicable. Expected results are based on the release brief, API documentation or explicitly stated assumptions. Unclear behaviour is marked for Product Owner clarification.
+The scenarios below cover positive, negative and boundary conditions. Expected results are based on the release brief, API documentation and Product Owner answers. The unresolved behaviour for selecting multiple categories is recorded separately.
 
 | ID | Scenario | Steps | Expected result | Source of expected result | UI or API | Automate? |
 |---|---|---|---|---|---|---|
-| SORT-01 | Sort products by name A to Z. | Open the product page. Select Name A to Z. Check the displayed product names. | Products appear in alphabetical order from A to Z. | Release brief. | UI | Yes |
-| SORT-02 | Sort products by name Z to A. | Open the product page. Select Name Z to A. Check the displayed product names. | Products appear in alphabetical order from Z to A. | Release brief. | UI | Yes |
-| SORT-03 | Sort products by price low to high. | Open the product page. Select Price Low to High. Compare the displayed prices. | Products appear from the lowest price to the highest price. | Release brief. | UI | Yes |
-| SORT-04 | Sort products by price high to low. | Open the product page. Select Price High to Low. Compare the displayed prices. | Products appear from the highest price to the lowest price. | Release brief. | UI | Yes |
-| PRICE-01 | Filter products using a price range containing available products. | Select a price range. Check the prices of the displayed products. | Only products within the selected price range are displayed. | Release brief. | UI and API | Yes |
-| PRICE-02 | Select a price range with no matching products. | Select a price range that contains no available products. Observe the results. | No products outside the selected range should appear. Exact empty-state messaging requires Product Owner clarification. | Release brief; clarification needed for messaging. | UI and API | Manual initially |
-| PRICE-03 | Filter products where a product price matches the selected minimum price. | Identify a product and its price. Set the minimum filter value to exactly that price and set the maximum above it. Check whether the product appears. | The product priced exactly at the minimum boundary should be included, assuming the range is inclusive. | Assumption in Section 3; pending Product Owner confirmation. | UI and API | Manual initially |
-| PRICE-04 | Filter products where a product price matches the selected maximum price. | Identify a product and its price. Set the maximum filter value to exactly that price and set the minimum below it. Check whether the product appears. | The product priced exactly at the maximum boundary should be included, assuming the range is inclusive. | Assumption in Section 3; pending Product Owner confirmation. | UI and API | Manual initially |
+| SORT-01 | Sort products by name A to Z. | Open the product page. Select Name A to Z. Check the product names. | All matching products are ordered alphabetically from A to Z. | Release brief; Product Owner confirmed sorting applies to all results. | UI | Yes |
+| SORT-02 | Sort products by name Z to A. | Open the product page. Select Name Z to A. Check the product names. | All matching products are ordered alphabetically from Z to A. | Release brief; Product Owner confirmed sorting applies to all results. | UI | Yes |
+| SORT-03 | Sort products by price low to high. | Open the product page. Select Price Low to High. Compare product prices. | All matching products are ordered from the lowest price to the highest price. | Release brief; Product Owner confirmed sorting applies to all results. | UI | Yes |
+| SORT-04 | Sort products by price high to low. | Open the product page. Select Price High to Low. Compare product prices. | All matching products are ordered from the highest price to the lowest price. | Release brief; Product Owner confirmed sorting applies to all results. | UI | Yes |
+| SORT-05 | Verify sorting applies beyond the currently visible page. | Select a sort option and inspect products across the available result pages. | Products across all results follow the selected sort order, not just the products on the first visible page. | Product Owner answer. | UI and API | Yes |
+| PRICE-01 | Filter products using a price range containing available products. | Select a price range. Check the prices of the displayed products. | Every displayed product has a price within the selected range. | Release brief. | UI and API | Yes |
+| PRICE-02 | Select a price range with no matching products. | Select a price range that contains no available products. Observe the results. | No products are displayed, and the page shows a clear message rather than a blank page. | Product Owner answer; release brief. | UI and API | Yes |
+| PRICE-03 | Check a product priced exactly at the minimum boundary. | Identify a product and its price. Set the minimum filter value to exactly that price and set the maximum above it. Check whether the product appears. | The product priced exactly at the minimum boundary is included. | Product Owner confirmed both price boundaries are inclusive. | UI and API | Yes |
+| PRICE-04 | Check a product priced exactly at the maximum boundary. | Identify a product and its price. Set the maximum filter value to exactly that price and set the minimum below it. Check whether the product appears. | The product priced exactly at the maximum boundary is included. | Product Owner confirmed both price boundaries are inclusive. | UI and API | Yes |
 | SEARCH-01 | Search for an existing product by name. | Enter a product name such as Hammer in the search box. Check the results. | Products matching the search term are displayed. | Release brief and API documentation. | UI and API | Yes |
-| SEARCH-02 | Search for a product name with no matching results. | Enter a product name that does not exist in the current catalogue. Check the results. | No unrelated products should be returned. Exact empty-state messaging requires Product Owner clarification. | Release brief; clarification needed for messaging. | UI and API | Manual initially |
-| SEARCH-03 | Search using different letter cases. | Search for the same product using uppercase and lowercase letters. Compare the results. | Case-sensitivity behaviour requires Product Owner clarification. | Product Owner clarification needed. | UI | Manual initially |
+| SEARCH-02 | Search for a product name with no matching results. | Enter a product name that does not exist in the current catalogue. Check the results. | No unrelated products are displayed, and the page shows a clear message rather than a blank page. | Product Owner answer. | UI and API | Yes |
+| SEARCH-03 | Search using different letter cases. | Search for the same product using uppercase and lowercase versions of its name. Compare the results. | Both searches return matching results because search is case-insensitive. | Product Owner answer. | UI and API | Yes |
+| SEARCH-04 | Search using part of a product name. | Enter part of an existing product name rather than the complete name. Check the results. | Products containing the search term anywhere in their names are returned. | Product Owner answer. | UI and API | Yes |
+| SEARCH-05 | Search with spaces at the beginning or end of the term. | Search for an existing product name once normally and again with spaces before or after the name. Compare the results. | Leading and trailing spaces are ignored, so both searches return matching results. | Product Owner answer. | UI and API | Yes |
+| SEARCH-06 | Submit an empty search. | Clear the search field and observe the catalogue. | The full product catalogue is displayed. | Product Owner answer. | UI and API | Yes |
+| SEARCH-07 | Search using special characters. | Enter a search term containing special characters. Observe the page and results. | Special characters are treated as plain text and do not break the page. | Product Owner answer. | UI | Yes |
 | CAT-01 | Filter products using one category. | Select an available category. Check the displayed products. | Only products belonging to the selected category are displayed. | Release brief and API documentation. | UI and API | Yes |
-| CAT-02 | Select more than one category. | Attempt to select two available categories, if supported. Observe the results. | Multiple-category behaviour requires Product Owner clarification. | Product Owner clarification needed. | UI | Manual initially |
+| CAT-02 | Select more than one category. | Attempt to select two available categories, if supported. Observe the results. | Behaviour is not yet specified by the Product Owner. Record the observed behaviour without treating it as a confirmed requirement. | Product Owner clarification still required. | UI | Manual initially |
+| FILTER-01 | Combine search, category and price filters. | Enter a search term, select a category and set a price range. Check the resulting products. | All three filters apply together. Every displayed product matches the search term, belongs to the selected category and falls within the selected price range. | Product Owner answer. | UI and API | Yes |
+| PERF-01 | Check search, filtering and sorting response time. | Perform a search, apply a filter and change the sort order under normal conditions. Record the response time for each operation. | Each operation completes within approximately two seconds under normal conditions. | Product Owner answer. | UI | Manual initially |
 
-Scenarios requiring Product Owner clarification will initially be explored manually. Their expected results and automation suitability will be reviewed after the clarification is received.
-
+Scenarios marked for manual testing will be explored manually first. The unresolved multiple-category behaviour will remain documented until the Product Owner provides a decision. Automation suitability may be reviewed after implementation and initial test execution.
 ## 6. Test Data and Environment
 
 ### Test environment
@@ -93,24 +102,29 @@ The following test data will be used:
 - Products with prices inside and outside selected price ranges.
 - Products priced exactly at the selected minimum and maximum boundaries.
 - A price range with no matching products.
-- Existing product names, such as Hammer, to test search.
+- Existing product names, such as Hammer, to test full-name searches.
+- Partial product names to test searches that match anywhere within a product name.
+- Uppercase and lowercase versions of the same search term.
+- Search terms with leading and trailing spaces.
+- An empty search term to check whether the full catalogue is displayed.
+- Search terms containing special characters.
 - A search term that does not match any product.
 - Products from available categories to test category filtering.
 - More than one available category to investigate multiple-category filtering.
+- Products that match a search term, selected category and price range simultaneously, to test combined filters.
+- Search, filter and sort operations for measuring response time under normal conditions.
 
 ### API endpoints and parameters
 
-The following API endpoints and parameters will support testing:
+The following API endpoint and query options will support testing:
 
 - `GET /products/search` with the `q` parameter for searching products.
 - `GET /products` for retrieving products.
-- `by_category` for category filtering.
-- `between` for price-range filtering.
-- `sort` for sorting by name or price in ascending or descending order.
+- The `by_category` query option for category filtering.
+- The `between` query option for price-range filtering.
+- The `sort` query option for sorting by name or price in ascending or descending order.
 
 API responses will be compared with the products displayed in the UI where applicable.
-
-The product catalogue may change during testing. I will retrieve current product information from the website or API rather than rely on a fixed product count or hard-coded product IDs.
 
 ## 7. Release Criteria
 
@@ -145,4 +159,4 @@ I would recommend Ship with known risks when:
 - Remaining issues have been documented with their impact and supporting evidence.
 - The Product Owner or relevant release decision-maker has reviewed and accepted the known risks.
 
-The final recommendation will be based on actual test evidence rather than assumptions. Any unresolved Product Owner questions and the live-site-versus-release assumption will be clearly reported.
+The final recommendation will be based on test evidence. Any unresolved requirements, including multiple-category selection, and any uncertainty about whether the live website represents Release 2.4 will be reported as limitations affecting the recommendation.
