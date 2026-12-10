@@ -67,7 +67,7 @@ The scenarios below cover positive, negative and boundary conditions. Expected r
 | SORT-02 | Sort products by name Z to A. | Open the product page. Select Name Z to A. Check the product names. | Pass- All matching products are ordered alphabetically from Z to A. | Evidence: test-results/SORT-02-name-descending-pass.png | Release brief; Product Owner confirmed sorting applies to all results. | UI | Yes |
 | SORT-03 | Sort products by price low to high. | Open the product page. Select Price Low to High. Compare product prices. |Pass- All matching products are ordered from the lowest price to the highest price. | Evidence: test-results/SORT-03-price-low-to-high-pass.png | Release brief; Product Owner confirmed sorting applies to all results. | UI | Yes |
 | SORT-04 | Sort products by price high to low. | Open the product page. Select Price High to Low. Compare product prices. | All matching products are ordered from the highest price to the lowest price. | Evidence: test-results/SORT-04-price-high-to-low-pass.png | Release brief; Product Owner confirmed sorting applies to all results. | UI | Yes |
-| SORT-05 | Verify sorting applies beyond the currently visible page. | Select a sort option and inspect products across the available result pages. | Products across all results follow the selected sort order, not just the products on the first visible page. | Product Owner answer. | UI and API | Yes |
+| SORT-05 | Verify sorting applies beyond the currently visible page. | Select a sort option and inspect products across the available result pages. |Pass - Products across all results follow the selected sort order, not just the products on the first visible page. | Evidence: test-results/SORT-05-sorting-across-pages-pass.png | Product Owner answer. | UI and API | Yes |
 | PRICE-01 | Filter products using a price range containing available products. | Select a price range. Check the prices of the displayed products. | Every displayed product has a price within the selected range. | Release brief. | UI and API | Yes |
 | PRICE-02 | Select a price range with no matching products. | Select a price range that contains no available products. Observe the results. | No products are displayed, and the page shows a clear message rather than a blank page. | Product Owner answer; release brief. | UI and API | Yes |
 | PRICE-03 | Check a product priced exactly at the minimum boundary. | Identify a product and its price. Set the minimum filter value to exactly that price and set the maximum above it. Check whether the product appears. | The product priced exactly at the minimum boundary is included. | Product Owner confirmed both price boundaries are inclusive. | UI and API | Yes |
@@ -168,3 +168,10 @@ The final recommendation will be based on test evidence. Any unresolved requirem
 - **API observation:** SEARCH-01 passed. The product search API returned matching product names for `pliers`. This test did not verify price filtering, so it does not establish whether the API and UI return different price-filter results.
 - **Status:** Possible UI price-filter defect; further investigation required.
 - **Evidence:** PRICE-01 Playwright failure and `test-results/.../error-context.md`.
+
+Fresh-clone verification: PASS.
+Cloned into qa-bootcamp-capstone-fresh-Viena.
+npm install completed with 0 vulnerabilities.
+npm run check returned HTTP 200 and PASS (58 products).
+npm test: 2 passed, 1 skipped, 0 failed.
+PRICE-01 skipped because it is marked test.fixme() pending investigation.
