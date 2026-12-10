@@ -160,3 +160,11 @@ I would recommend Ship with known risks when:
 - The Product Owner or relevant release decision-maker has reviewed and accepted the known risks.
 
 The final recommendation will be based on test evidence. Any unresolved requirements, including multiple-category selection, and any uncertainty about whether the live website represents Release 2.4 will be reported as limitations affecting the recommendation.
+
+### Possible defect / API–UI observation
+
+- **Scenario:** PRICE-01 – Price range filter.
+- **UI observation:** With the price range set to $20–$50, the page displayed products priced below $20, including a product priced at $14.15.
+- **API observation:** SEARCH-01 passed. The product search API returned matching product names for `pliers`. This test did not verify price filtering, so it does not establish whether the API and UI return different price-filter results.
+- **Status:** Possible UI price-filter defect; further investigation required.
+- **Evidence:** PRICE-01 Playwright failure and `test-results/.../error-context.md`.
