@@ -1,71 +1,100 @@
-# QA Bootcamp Week 2 Starter
+# Toolshop Release 2.4 – QA Capstone
 
-This is the starting point for Week 2 of the QA bootcamp. During the week you will use it to practise:
+## Project Overview
 
-- TypeScript
-- Playwright (UI testing)
-- Postman (API testing)
-- The Toolshop REST API
-
-There are no tests in this repo. You will write them during the week.
+This repository contains my QA testing work for the Toolshop Release 2.4 exercise. I tested product sorting, price filtering, product search and category filtering using manual testing and Playwright automation.
 
 ## Prerequisites
 
-Install these before you start:
+- Node.js
+- Git
+- Chromium browser (installed through Playwright)
 
-- [Node.js](https://nodejs.org/) (the current LTS version)
-- [Git](https://git-scm.com/)
-- [VS Code](https://code.visualstudio.com/)
+## How to Run the Tests
 
-## Setup
+From the project root, run these three commands:
 
-Run these steps in order from a terminal.
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
 
-1. Clone the repo and open the folder:
+The test suite uses Playwright with TypeScript.
 
-   ```bash
-   git clone <repo-url>
-   cd qa-bootcamp-week2-starter
-   ```
+To check API connectivity and retrieve the current product count, run:
 
-2. Install the dependencies:
+```bash
+npm run check
+```
 
-   ```bash
-   npm install
-   ```
+## Test Coverage
 
-3. Install the Chromium browser for Playwright:
+### Automated tests
 
-   ```bash
-   npx playwright install chromium
-   ```
+The current automated suite contains:
 
-4. Copy `.env.example` to `.env`:
+- **Smoke test:** Checks that the Toolshop homepage loads successfully.
+- **SEARCH-01:** Verifies that the product search API returns products matching the search term.
+- **PRICE-01:** Checks that displayed products fall within a selected price range. This test is currently disabled using `test.fixme()` because of intermittent filtering behaviour.
 
-   ```bash
-   cp .env.example .env
-   ```
+### Manual tests
 
-   `.env` already contains the Toolshop website URL (`TOOLSHOP_URL`) and the Toolshop API URL (`TOOLSHOP_API_URL`). Only change them if your trainer gives you different URLs.
+Manual testing covered:
 
-5. Check that your setup works:
+- Sorting products by name and price in ascending and descending order.
+- Sorting across product pages.
+- Search behaviour, including no results, partial names, letter cases, spaces, empty searches and special characters.
+- Price filtering and no-results behaviour.
+- Category filtering.
+- Combined search, category and price filtering.
 
-   ```bash
-   npm run check
-   ```
+Some scenarios were inconclusive or not run. Their execution results and evidence are documented in `docs/test-plan.md`.
 
-   This sends a GET request to the Toolshop API's `/products` endpoint (no login needed). If everything is set up correctly, it prints your Node version, the HTTP status (200), the number of products, and a last line that says `PASS`.
+## Known Defects
 
-> **Warning:** never commit `.env`. It is where your own settings and, later in the course, your secrets (keys, tokens, passwords) live. It is listed in `.gitignore` so Git ignores it. Do not remove it from there.
+**DEF-001: Price filter intermittently displays products below the selected minimum.**
 
-## Folders
+- **Related scenario:** PRICE-01.
+- **Expected behaviour:** Only products within the selected price range should be displayed.
+- **Actual behaviour:** During one failed run, a product priced at $14.15 appeared when the minimum price was set to $20.
+- **Status:** Open – Pending investigation.
+- **Severity:** Medium.
+- **Priority:** High.
 
-| Folder     | What it is for |
-|------------|----------------|
-| `tests/`   | Your Playwright tests. It is empty for now; you will add tests during the week. |
-| `scripts/` | Helper scripts. `check.ts` checks your setup and is run by `npm run check`. |
+The behaviour was intermittent, with subsequent runs passing. PRICE-01 is therefore marked `test.fixme()` until the issue is investigated further.
 
-## Scripts
+The test suite currently reports this test as skipped, not as an active failing test.
 
-- `npm run check`: checks your `.env` and that you can reach the Toolshop API.
-- `npm test`: runs the Playwright tests in `tests/`.
+## Project Structure
+
+```text
+qa-bootcamp-capstone-Viena/
+├── docs/
+│   ├── test-plan.md
+│   └── defects.md
+├── pages/
+│   └── price-filter-page.ts
+├── scripts/
+│   └── check.ts
+├── tests/
+│   ├── smoke.spec.ts
+│   ├── search.api.spec.ts
+│   └── price-filter.spec.ts
+├── .env.example
+├── package.json
+└── README.md
+```
+
+## Test Results
+
+Latest local verification:
+
+- Playwright: 2 passed, 1 skipped, 0 failed.
+- API connectivity check: HTTP 200.
+- Products retrieved: 50.
+- Environment check: PASS.
+
+See [`docs/test-plan.md`](docs/test-plan.md) for the complete scenarios, execution results, evidence and release criteria.
+
+See [`docs/defects.md`](docs/defects.md) for the detailed defect report.

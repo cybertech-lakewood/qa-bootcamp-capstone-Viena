@@ -72,13 +72,15 @@ The expected results below are based on the Release 2.4 brief and API documentat
 
 ### Automation approach
 
-I will prioritise automating scenarios with clear and confirmed expected results.
+The implemented automated suite contains the following checks:
 
-- Sorting and product-search checks are suitable for UI and API automation.
-- Price-filter checks can be automated, but PRICE-01 remains disabled with `test.fixme()` while its intermittent behaviour is investigated.
-- Scenarios involving unclear expected behaviour will remain manual until the Product Owner provides clarification.
-- UI tests verify what shoppers see, while API tests help verify the returned product data.
+- **Smoke test:** Verifies that the Toolshop homepage loads successfully.
+- **SEARCH-01:** Uses the product search API to verify that returned product names match the search term.
+- **PRICE-01:** Uses Playwright UI automation to verify that displayed products fall within the selected price range. This test is currently disabled using `test.fixme()` because the price filter behaved inconsistently during testing.
 
+The other scenarios were assessed manually where indicated in the execution results. Scenarios marked Not Run or Inconclusive have not been treated as passing. Their limitations and outstanding questions are documented in the scenario table.
+
+UI and API automation are not claimed for scenarios where no corresponding automated test has been implemented.
 ## 6. Test Data and Environment
 
 ### Test environment
@@ -153,9 +155,13 @@ I would recommend Ship with known risks when:
 
 The final release recommendation will be based on the actual test results and supporting evidence, not assumptions.
 
-Fresh-clone verification: PASS.
-Cloned into qa-bootcamp-capstone-fresh-Viena.
-npm install completed with 0 vulnerabilities.
-npm run check returned HTTP 200 and PASS (58 products).
-npm test: 2 passed, 1 skipped, 0 failed.
-PRICE-01 skipped because it is marked test.fixme() pending investigation.
+## Final Local Verification – 11 December 2026
+
+- `npm test`: 2 passed, 1 skipped, 0 failed.
+- PRICE-01 was skipped because it is marked `test.fixme()` pending investigation of DEF-001.
+- `npm run check`: PASS.
+- API HTTP status: 200.
+- Products retrieved: 50.
+- `.env` created from `.env.example` and confirmed ignored by Git.
+
+The automated suite completed without unexpected failures.
